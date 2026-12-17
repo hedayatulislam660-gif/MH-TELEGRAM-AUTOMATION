@@ -1,7 +1,7 @@
 {
-  "name": "mh-telegram-automation",
+  "name": "MAYRA AI",
   "version": "1.0.0",
-  "description": "MH Telegram Automation dashboard and Telegram bot",
+  "description": "আমি হেদায়েতুল ভাই এর Assistant কিভাবে আপনাকে সাহায্য করতে পারি",
   "main": "server.js",
   "scripts": {"start": "node server.js"},
   "engines": {"node": ">=18"},
