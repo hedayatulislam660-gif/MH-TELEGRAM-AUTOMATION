@@ -1,32 +1,161 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MH Telegram Automation</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MARYA AI Telegram Automation</title>
 <style>
 :root{--bg:#090812;--panel:#151225;--panel2:#1d1832;--purple:#8b5cf6;--pink:#c084fc;--muted:#a6a0bb;--line:#302747;--green:#39d98a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#28164b 0,transparent 32%),var(--bg);color:#f7f4ff;font:15px Inter,system-ui,Arial}
-.wrap{max-width:1120px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#7c3aed,#d946ef);display:grid;place-items:center;font-size:23px;font-weight:900;box-shadow:0 8px 30px #8b5cf655}.brand h1{font-size:19px;margin:0}.brand small{color:var(--muted)}.pill{border:1px solid var(--line);background:#171329;padding:8px 12px;border-radius:30px;color:#d8c9ff;font-size:12px}
-h2{font-size:23px;margin:4px 0 6px}.sub{color:var(--muted);margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:0 12px 30px #0002}.card h3{margin:0 0 9px;font-size:15px}.value{font-size:24px;font-weight:750}.muted{color:var(--muted);font-size:13px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px}.section{margin-top:17px}.wide{grid-column:span 2}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.btn{border:0;border-radius:11px;padding:11px 15px;background:linear-gradient(120deg,#7c3aed,#a855f7);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#29213f;border:1px solid var(--line)}input,textarea{width:100%;background:#0f0c1b;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;margin:8px 0 12px;outline:none}textarea{min-height:80px;resize:vertical}.status{padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px;white-space:pre-wrap}.tag{font-size:11px;padding:5px 8px;border-radius:20px;background:#30204d;color:#d9c7ff}.footer{text-align:center;color:#756d8d;font-size:12px;padding:25px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 80% 0,#28164b 0,transparent 32%),var(--bg);color:#f7f4ff;font:15px Inter,system-ui,Arial}
+.wrap{max-width:1120px;margin:auto;padding:22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#7c3aed,#d946ef);display:grid;place-items:center;font-size:23px;font-weight:900;box-shadow:0 8px 30px #8b5cf655}
+.brand h1{font-size:19px;margin:0}
+.brand small{color:var(--muted)}
+.pill{border:1px solid var(--line);background:#171329;padding:8px 12px;border-radius:30px;color:#d8c9ff;font-size:12px}
+h2{font-size:23px;margin:4px 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:0 12px 30px #0002}
+.card h3{margin:0 0 9px;font-size:15px}
+.value{font-size:24px;font-weight:750}
+.muted{color:var(--muted);font-size:13px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px}
+.section{margin-top:17px}
+.wide{grid-column:span 2}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.btn{border:0;border-radius:11px;padding:11px 15px;background:linear-gradient(120deg,#7c3aed,#a855f7);color:white;font-weight:700;cursor:pointer}
+.btn.secondary{background:#29213f;border:1px solid var(--line)}
+input,textarea{width:100%;background:#0f0c1b;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;margin:8px 0 12px;outline:none}
+textarea{min-height:80px;resize:vertical}
+.status{padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px;white-space:pre-wrap}
+.tag{font-size:11px;padding:5px 8px;border-radius:20px;background:#30204d;color:#d9c7ff}
+.footer{text-align:center;color:#756d8d;font-size:12px;padding:25px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.wide{grid-column:span 1}.wrap{padding:16px}.top{align-items:flex-start}.pill{max-width:130px}}
-</style></head>
-<body><main class="wrap">
-<header class="top"><div class="brand"><div class="logo">MH</div><div><h1>MH TELEGRAM AUTOMATION</h1><small>Control center · v1.0</small></div></div><span class="pill">PREMIUM BLACK + PURPLE</span></header>
-<h2>Dashboard Overview</h2><p class="sub">Manage your Telegram bot and approved automations in one place.</p>
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="top">
+<div class="brand">
+<div class="logo">MA</div>
+<div>
+<h1>MARYA AI TELEGRAM AUTOMATION</h1>
+<small>Control center · v1.0</small>
+</div>
+</div>
+<span class="pill">PREMIUM BLACK + PURPLE</span>
+</header>
+
+<h2>Dashboard Overview</h2>
+<p class="sub">Manage your Telegram bot and approved automations in one place.</p>
+
 <section class="grid">
-<div class="card"><div class="row"><h3>Bot status</h3><span class="tag">BOT API</span></div><div class="value" id="botState">Checking…</div><p class="muted" id="botName">Waiting for connection</p></div>
-<div class="card"><h3>AI Assistant</h3><div class="value" id="aiState">Checking…</div><p class="muted">Gemini API connection</p></div>
-<div class="card"><h3>Auto Reply</h3><div class="value" id="replyState">Checking…</div><p class="muted">Private chats; group replies only when addressed</p></div>
-<div class="card"><h3>Messages handled</h3><div class="value" id="handled">—</div><p class="muted">Since service start</p></div>
-<div class="card"><h3>Personal account</h3><div class="value">Not connected</div><p class="muted">User-account integration is a separate secure setup.</p></div>
-<div class="card"><h3>Hosting</h3><div class="value"><span class="dot"></span>Web service</div><p class="muted">Render health check enabled</p></div>
-<div class="card wide"><h3>AI Test</h3><p class="muted">Test your Gemini connection. Do not enter passwords or private account codes.</p><textarea id="prompt">বাংলায় একটি ছোট স্বাগতম বার্তা লেখো।</textarea><button class="btn" onclick="testAI()">Test AI</button><div class="status section" id="aiResult">Ready.</div></div>
-<div class="card"><h3>Admin access</h3><p class="muted">Enter the ADMIN_KEY you configured in Render.</p><input id="adminKey" type="password" placeholder="Dashboard admin key"><button class="btn secondary" onclick="saveKey()">Connect dashboard</button><div class="status section" id="statusMsg">Dashboard is locked until you enter your key.</div></div>
-</section><div class="footer">MH TELEGRAM AUTOMATION · Keep API keys and login sessions private.</div></main>
+
+<div class="card">
+<div class="row"><h3>Bot status</h3><span class="tag">BOT API</span></div>
+<div class="value" id="botState">Checking…</div>
+<p class="muted" id="botName">Waiting for connection</p>
+</div>
+
+<div class="card">
+<h3>AI Assistant</h3>
+<div class="value" id="aiState">Checking…</div>
+<p class="muted">Gemini API connection</p>
+</div>
+
+<div class="card">
+<h3>Auto Reply</h3>
+<div class="value" id="replyState">Checking…</div>
+<p class="muted">Private chats; group replies only when addressed</p>
+</div>
+
+<div class="card">
+<h3>Messages handled</h3>
+<div class="value" id="handled">—</div>
+<p class="muted">Since service start</p>
+</div>
+
+<div class="card">
+<h3>Personal account</h3>
+<div class="value">Not connected</div>
+<p class="muted">User-account integration is a separate secure setup.</p>
+</div>
+
+<div class="card">
+<h3>Hosting</h3>
+<div class="value"><span class="dot"></span>Web service</div>
+<p class="muted">Render health check enabled</p>
+</div>
+
+<div class="card wide">
+<h3>AI Test</h3>
+<p class="muted">Test your Gemini connection. Do not enter passwords or private account codes.</p>
+<textarea id="prompt">বাংলায় একটি ছোট স্বাগতম বার্তা লেখো।</textarea>
+<button class="btn" onclick="testAI()">Test AI</button>
+<div class="status section" id="aiResult">Ready.</div>
+</div>
+
+<div class="card">
+<h3>Admin access</h3>
+<p class="muted">Enter the ADMIN_KEY you configured in Render.</p>
+<input id="adminKey" type="password" placeholder="Dashboard admin key">
+<button class="btn secondary" onclick="saveKey()">Connect dashboard</button>
+<div class="status section" id="statusMsg">Dashboard is locked until you enter your key.</div>
+</div>
+
+</section>
+
+<div class="footer">MARYA AI TELEGRAM AUTOMATION · Keep API keys and login sessions private.</div>
+</main>
+
 <script>
 let key="";
-function saveKey(){key=document.getElementById("adminKey").value.trim();refresh(); }
-async function api(path,body){const r=await fetch(path,{method:body?"POST":"GET",headers:{"Content-Type":"application/json","x-admin-key":key},body:body?JSON.stringify(body):undefined});const d=await r.json();if(!r.ok)throw new Error(d.error||"Request failed");return d}
-async function refresh(){try{const d=await api("/api/status");document.getElementById("botState").textContent=d.botOnline?"ONLINE":(d.botConfigured?"STARTING":"NOT CONFIGURED");document.getElementById("botName").textContent=d.botUsername?"@"+d.botUsername:"Add BOT_TOKEN in Render";document.getElementById("aiState").textContent=d.aiConfigured?"READY":"NOT SET";document.getElementById("replyState").textContent=d.autoReply?"ON":"OFF";document.getElementById("handled").textContent=d.messagesHandled;document.getElementById("statusMsg").textContent="Connected · uptime "+d.uptimeSeconds+" seconds"+(d.lastError?"\nLast error: "+d.lastError:"");}catch(e){document.getElementById("statusMsg").textContent=e.message;}}
-async function testAI(){try{const d=await api("/api/test-ai",{prompt:document.getElementById("prompt").value});document.getElementById("aiResult").textContent=d.answer;}catch(e){document.getElementById("aiResult").textContent=e.message;}}
-</script></body></html>
+
+function saveKey(){
+key=document.getElementById("adminKey").value.trim();
+refresh();
+}
+
+async function api(path,body){
+const r=await fetch(path,{
+method:body?"POST":"GET",
+headers:{"Content-Type":"application/json","x-admin-key":key},
+body:body?JSON.stringify(body):undefined
+});
+const d=await r.json();
+if(!r.ok)throw new Error(d.error||"Request failed");
+return d;
+}
+
+async function refresh(){
+try{
+const d=await api("/api/status");
+document.getElementById("botState").textContent=d.botOnline?"ONLINE":(d.botConfigured?"STARTING":"NOT CONFIGURED");
+document.getElementById("botName").textContent=d.botUsername?"@"+d.botUsername:"Add BOT_TOKEN in Render";
+document.getElementById("aiState").textContent=d.aiConfigured?"READY":"NOT SET";
+document.getElementById("replyState").textContent=d.autoReply?"ON":"OFF";
+document.getElementById("handled").textContent=d.messagesHandled;
+document.getElementById("statusMsg").textContent="Connected · uptime "+d.uptimeSeconds+" seconds"+(d.lastError?"\nLast error: "+d.lastError:"");
+}catch(e){
+document.getElementById("statusMsg").textContent=e.message;
+}
+}
+
+async function testAI(){
+try{
+const d=await api("/api/test-ai",{
+prompt:document.getElementById("prompt").value
+});
+document.getElementById("aiResult").textContent=d.answer;
+}catch(e){
+document.getElementById("aiResult").textContent=e.message;
+}
+}
+</script>
+</body>
+</html>
